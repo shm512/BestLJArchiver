@@ -1019,8 +1019,11 @@ def main():
     state_file = os.path.join(outdir, ".state.json")
     state = {}
     if os.path.exists(state_file):
-        with open(state_file) as f:
-            state = json.load(f)
+        try:
+            with open(state_file) as f:
+                state = json.load(f)
+        except json.decoder.JSONDecodeError:
+            state = {}
 
     # 1. Собираем ID
     if explicit_ids:
